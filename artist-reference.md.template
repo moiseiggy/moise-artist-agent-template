@@ -1,0 +1,25 @@
+# {{ARTIST_NAME}} — Artist Reference
+
+This is the single source of truth for facts about {{ARTIST_NAME}}. Every agent in this system reads this file before doing any work. Keep it accurate — do not let agents add unverified claims here.
+
+## Identity
+- Name: {{ARTIST_NAME}}
+- Location: {{CITY_REGION}} (use for local/regional angle in outreach)
+- One-line identity: {{ONE_LINE_IDENTITY}}
+
+## Sound
+- Genre: {{GENRE_DESCRIPTION}}
+- Comparable artists: {{COMPARABLE_ARTISTS}}
+
+## Stats (only include what's confirmed — mark the rest TBD)
+- Streaming: {{STREAMING_STATS_OR_TBD}}
+- Press features: {{PRESS_OUTLETS_OR_TBD}}
+- Notable performances: {{NOTABLE_PERFORMANCES_OR_TBD}}
+
+## Voice & Tone
+- How {{ARTIST_NAME}} sounds in writing: {{VOICE_MARKERS}}
+- Avoid: {{WORDS_TO_AVOID}}
+
+## Links
+- Streaming profile: {{STREAMING_LINK_OR_TBD}}
+- Socials: {{SOCIAL_LINKS_OR_TBD}}

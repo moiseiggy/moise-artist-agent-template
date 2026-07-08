@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Artist Agent System — Onboarding Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080808;
+    --peach: #E8A87C;
+    --user: #B8C9AD;
+    --agent: #A89ECC;
+    --file: #7EB8C9;
+    --output: #7EC8A8;
+    --warn: #D98E73;
+    --muted: #444;
+    --text: #D8D0C8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px 72px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  .header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: up 0.6s ease both;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--peach);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #EDE5DA;
+  }
+  .header h1 em { font-style: italic; color: var(--peach); }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 300; max-width: 560px; }
+  .legend {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 30px;
+    animation: up 0.6s 0.1s ease both;
+  }
+  .li { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #666; }
+  .li-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid; }
+  .li-dot.u { border-color: var(--user);   background: rgba(184,201,173,0.15); }
+  .li-dot.c { border-color: var(--peach);  background: rgba(232,168,124,0.15); }
+  .li-dot.a { border-color: var(--agent);  background: rgba(168,158,204,0.15); }
+  .li-dot.f { border-color: var(--file);   background: rgba(126,184,201,0.15); }
+  .li-dot.o { border-color: var(--output); background: rgba(126,200,168,0.15); }
+  .li-dot.w { border-color: var(--warn);   background: rgba(217,142,115,0.15); }
+  .divider {
+    position: relative;
+    z-index: 1;
+    width: 720px;
+    max-width: 100%;
+    margin: 12px 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: up 0.6s ease both;
+  }
+  .divider .line { flex: 1; height: 1px; background: #262626; }
+  .divider .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .note {
+    position: relative;
+    z-index: 1;
+    width: 720px;
+    max-width: 100%;
+    margin: 8px 0 30px;
+    padding: 14px 16px;
+    border: 1px solid rgba(217,142,115,0.35);
+    border-radius: 8px;
+    background: rgba(217,142,115,0.05);
+    font-size: 12px;
+    line-height: 1.6;
+    color: #c9a893;
+    animation: up 0.6s ease both;
+  }
+  .note b { color: var(--warn); }
+  svg { position: relative; z-index: 1; overflow: visible; animation: up 0.7s 0.2s ease both; }
+  .footer-note {
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    width: 720px;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #333;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  @keyframes up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Template &middot; reusable framework</div>
+  <h1>Spin up your own <em>artist agent system</em></h1>
+  <p>The onboarding flow and delegation architecture behind Moise's booking / manager / writer / assistant agents — generalized so any artist can run it from a laptop and a Claude subscription.</p>
+</div>
+
+<div class="legend">
+  <div class="li"><div class="li-dot u"></div> You (the new artist)</div>
+  <div class="li"><div class="li-dot c"></div> Claude (main)</div>
+  <div class="li"><div class="li-dot a"></div> Subagent</div>
+  <div class="li"><div class="li-dot f"></div> File / tracker</div>
+  <div class="li"><div class="li-dot o"></div> Output</div>
+  <div class="li"><div class="li-dot w"></div> Watch out</div>
+</div>
+
+<svg id="diagram1" width="720" height="1000" viewBox="0 0 720 1000"></svg>
+
+<div class="divider"><div class="line"></div><div class="label">once it's built &middot; day-to-day</div><div class="line"></div></div>
+
+<svg id="diagram2" width="720" height="700" viewBox="0 0 720 700"></svg>
+
+<div class="note">
+  <b>One thing to decide up front.</b> When Claude interviews you (step 05), it'll ask where you want to track outreach and press — Notion or Google Sheets. Pick whichever you already use, there's no wrong answer. Everything else builds itself from your answers.
+</div>
+
+<div class="footer-note">
+  <span>9 onboarding steps &middot; 4 delegated agents &middot; 1 shared fact file</span>
+  <span>moise 🍑</span>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = {
+  user:   { stroke: '#B8C9AD', fill: 'rgba(184,201,173,0.08)', text: '#C8D9BC' },
+  claude: { stroke: '#E8A87C', fill: 'rgba(232,168,124,0.08)', text: '#E8A87C' },
+  agent:  { stroke: '#A89ECC', fill: 'rgba(168,158,204,0.10)', text: '#B8AED8' },
+  file:   { stroke: '#7EB8C9', fill: 'rgba(126,184,201,0.08)', text: '#8EC8D9' },
+  output: { stroke: '#7EC8A8', fill: 'rgba(126,200,168,0.10)', text: '#8ED8B8' },
+  warn:   { stroke: '#D98E73', fill: 'rgba(217,142,115,0.08)', text: '#D9A88E' },
+  arrow:  '#333',
+};
+
+function el(tag, attrs = {}) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+function add(p, c) { p.appendChild(c); return c; }
+function makeArrow(id, color) {
+  const m = el('marker', { id, markerWidth: 8, markerHeight: 8, refX: 6, refY: 3, orient: 'auto' });
+  m.appendChild(el('path', { d: 'M0,0 L0,6 L8,3 z', fill: color }));
+  return m;
+}
+function down(svg, g, x, y1, y2, color, marker) {
+  add(svg, el('line', { x1: x, y1, x2: x, y2: y2-7, stroke: color, 'stroke-width': 1.2, 'marker-end': `url(#${marker})` }));
+}
+function dash(svg, x1, y1, x2, y2, color) {
+  add(svg, el('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+}
+function sectionLabel(svg, x, y, text) {
+  const t = el('text', { x, y, fill: '#333', 'font-size': 9, 'font-family': 'DM Mono', 'letter-spacing': '0.12em' });
+  t.textContent = text.toUpperCase();
+  add(svg, t);
+}
+function badge(svg, x, y, text, color) {
+  const w = text.length * 6.2 + 18;
+  add(svg, el('rect', { x: x-w/2, y: y-9, width: w, height: 18, rx: 9, fill: 'rgba(0,0,0,0.6)', stroke: color, 'stroke-width': 0.8 }));
+  const t = el('text', { x, y: y+1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: color, 'font-size': 9.5, 'font-family': 'DM Sans', 'font-weight': 500 });
+  t.textContent = text;
+  add(svg, t);
+}
+function drawRect(g, x, y, w, h, type, label, sub = '', r = 10) {
+  const col = C[type];
+  add(g, el('rect', { x: x-w/2, y, width: w, height: h, rx: r, fill: col.fill, stroke: col.stroke, 'stroke-width': 1.2 }));
+  const t = el('text', { x, y: y + h/2 + (sub ? -9 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: col.text, 'font-size': 12.5, 'font-family': 'DM Sans', 'font-weight': 500 });
+  t.textContent = label;
+  add(g, t);
+  if (sub) {
+    const t2 = el('text', { x, y: y + h/2 + 11, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#555', 'font-size': 10.5, 'font-family': 'DM Mono', 'font-weight': 300 });
+    t2.textContent = sub;
+    add(g, t2);
+  }
+}
+function drawFile(g, x, y, path, desc, col) {
+  const w = 220, h = 50, fold = 14;
+  const pts = `${x-w/2},${y} ${x+w/2-fold},${y} ${x+w/2},${y+fold} ${x+w/2},${y+h} ${x-w/2},${y+h}`;
+  add(g, el('polygon', { points: pts, fill: col.fill, stroke: col.stroke, 'stroke-width': 1 }));
+  add(g, el('polyline', { points: `${x+w/2-fold},${y} ${x+w/2-fold},${y+fold} ${x+w/2},${y+fold}`, fill: 'none', stroke: col.stroke, 'stroke-width': 1 }));
+  const t1 = el('text', { x, y: y+19, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: col.text, 'font-size': 10.5, 'font-family': 'DM Mono' });
+  t1.textContent = path;
+  add(g, t1);
+  const t2 = el('text', { x, y: y+35, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#555', 'font-size': 9.5, 'font-family': 'DM Sans', 'font-weight': 300 });
+  t2.textContent = desc;
+  add(g, t2);
+  return y + h;
+}
+function miniBox(g, x, y, w, h, label, sub, col) {
+  add(g, el('rect', { x: x-w/2, y: y-14, width: w, height: h, rx: 7, fill: col.fill || 'rgba(168,158,204,0.06)', stroke: col.stroke || '#333', 'stroke-width': col.sw || 0.8 }));
+  const t1 = el('text', { x, y: y+1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: col.text || '#888', 'font-size': 10.5, 'font-family': 'DM Sans', 'font-weight': 500 });
+  t1.textContent = label;
+  add(g, t1);
+  if (sub) {
+    const t2 = el('text', { x, y: y+15, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#444', 'font-size': 8.5, 'font-family': 'DM Mono' });
+    t2.textContent = sub;
+    add(g, t2);
+  }
+}
+
+// ============================================================= DIAGRAM 1: ONBOARDING
+(function() {
+  const svg = document.getElementById('diagram1');
+  const defs = add(svg, el('defs'));
+  add(defs, makeArrow('arr-p', '#E8A87C'));
+  add(defs, makeArrow('arr-a', '#A89ECC'));
+  add(defs, makeArrow('arr-f', '#7EB8C9'));
+  add(defs, makeArrow('arr-o', '#7EC8A8'));
+  add(defs, makeArrow('arr-u', '#B8C9AD'));
+  const g = add(svg, el('g'));
+  const CX = 360, NW = 260, NH = 50;
+  let y = 20;
+
+  sectionLabel(svg, 20, y+18, '01 · install');
+  drawRect(g, CX, y, NW, NH, 'user', 'Download VSCode + Claude Code', 'CLI or extension');
+  y += NH;
+  down(svg, g, CX, y, y+26, C.claude.stroke, 'arr-p');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, '02 · subscribe');
+  drawRect(g, CX, y, NW, NH, 'user', 'Subscribe to Claude Pro or Max', 'required to run Claude Code sessions');
+  y += NH;
+  down(svg, g, CX, y, y+26, C.claude.stroke, 'arr-p');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, '03 · new project');
+  drawRect(g, CX, y, NW, NH, 'user', 'Create empty folder, open in VSCode', 'this becomes the artist workspace');
+  y += NH;
+  down(svg, g, CX, y, y+26, C.claude.stroke, 'arr-p');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, '04 · bootstrap');
+  const fy = y;
+  const fbot = drawFile(g, CX, fy, 'Bootstrap Prompt', 'pasted as first message in Claude Code', C.file);
+  y = fbot + 26;
+  down(svg, g, CX, fbot, y+2, C.agent.stroke, 'arr-a');
+  y += 4;
+
+  sectionLabel(svg, 20, y+18, '05 · interview');
+  drawRect(g, CX, y, NW+20, 58, 'claude', 'Claude interviews the new artist', 'one topic at a time — no invented facts');
+  const bot05 = y + 58;
+  y += 58;
+
+  const topics = [
+    { x: CX-215, label: 'Identity', sub: 'name · city · one-liner' },
+    { x: CX-72,  label: 'Sound & stats', sub: 'genre · comps · real numbers only' },
+    { x: CX+72,  label: 'Voice', sub: 'tone · words to avoid' },
+    { x: CX+215, label: 'Tracker choice', sub: 'Notion vs Sheets' },
+  ];
+  const topY = y + 32;
+  for (const t of topics) {
+    dash(svg, CX, bot05, t.x, topY-14, '#2a2a2a');
+    miniBox(g, t.x, topY, 128, 34, t.label, t.sub, {});
+  }
+  y = topY + 26;
+  for (const t of topics) dash(svg, t.x, y-2, CX, y+24, '#2a2a2a');
+  down(svg, g, CX, y+2, y+28, C.claude.stroke, 'arr-p');
+  y += 30;
+
+  sectionLabel(svg, 20, y+18, '06 · scaffold');
+  drawRect(g, CX, y, NW+20, 58, 'claude', 'Claude scaffolds project files', 'from templates, filled with real answers');
+  const bot06 = y + 58;
+  y += 58;
+
+  const files = [
+    { x: CX-235, label: 'CLAUDE.md' },
+    { x: CX-120, label: 'artist-reference.md' },
+    { x: CX+15,  label: '.claude/agents/*.md ×4' },
+    { x: CX+200, label: 'tracker connected' },
+  ];
+  const fileY = y + 30;
+  for (const f of files) {
+    dash(svg, CX, bot06, f.x, fileY-12, '#2a2a2a');
+    miniBox(g, f.x, fileY, f.label.length * 6.4 + 20, 30, f.label, '', { fill: 'rgba(126,184,201,0.06)', stroke: C.file.stroke, text: C.file.text, sw: 0.8 });
+  }
+  y = fileY + 24;
+  for (const f of files) dash(svg, f.x, y-2, CX, y+24, C.file.stroke);
+  down(svg, g, CX, y+2, y+28, C.output.stroke, 'arr-o');
+  badge(svg, CX+58, y+14, 'test task', C.output.stroke);
+  y += 30;
+
+  sectionLabel(svg, 20, y+18, '07 · verify');
+  drawRect(g, CX, y, NW, NH, 'output', 'Run one real test end to end', 'e.g. draft a festival outreach email');
+  y += NH;
+  down(svg, g, CX, y, y+26, C.user.stroke, 'arr-u');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, '08 · live');
+  const outH = 70, outW = NW + 40, col = C.output;
+  add(g, el('rect', { x: CX-outW/2, y, width: outW, height: outH, rx: 12, fill: col.fill, stroke: col.stroke, 'stroke-width': 1.4 }));
+  const oT = el('text', { x: CX, y: y+26, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: col.text, 'font-size': 13, 'font-family': 'DM Sans', 'font-weight': 500 });
+  oT.textContent = 'System live — ready for daily use';
+  add(g, oT);
+  const oS = el('text', { x: CX, y: y+46, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#6abf98', 'font-size': 11, 'font-family': 'Lora', 'font-style': 'italic' });
+  oS.textContent = 'open the folder, ask for what’s needed';
+  add(g, oS);
+  y += outH;
+
+  svg.setAttribute('height', y + 30);
+  svg.setAttribute('viewBox', `0 0 720 ${y + 30}`);
+})();
+
+// ============================================================= DIAGRAM 2: ARCHITECTURE
+(function() {
+  const svg = document.getElementById('diagram2');
+  const defs = add(svg, el('defs'));
+  add(defs, makeArrow('arr-p2', '#E8A87C'));
+  add(defs, makeArrow('arr-a2', '#A89ECC'));
+  add(defs, makeArrow('arr-f2', '#7EB8C9'));
+  add(defs, makeArrow('arr-o2', '#7EC8A8'));
+  const g = add(svg, el('g'));
+  const CX = 360;
+  let y = 20;
+
+  sectionLabel(svg, 20, y+18, 'trigger');
+  drawRect(g, CX, y, 260, 50, 'user', 'You', 'ask for something — email, lyric, pitch, plan');
+  y += 50;
+  down(svg, g, CX, y, y+26, C.claude.stroke, 'arr-p2');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, 'orchestrate');
+  drawRect(g, CX, y, 280, 56, 'claude', 'Claude (main)', 'reads artist-reference.md · routes to the right agent');
+  const bot1 = y + 56;
+  y += 56;
+
+  down(svg, g, CX, bot1, y+26, C.agent.stroke, 'arr-a2');
+  y += 28;
+
+  sectionLabel(svg, 20, y+18, 'delegate');
+  const agents = [
+    { x: CX-207, label: 'booking-agent', sub: 'venue/festival outreach' },
+    { x: CX-69,  label: 'music-manager', sub: 'strategy · press · playlists' },
+    { x: CX+69,  label: 'music-writer',  sub: 'lyrics · bio · captions' },
+    { x: CX+207, label: 'music-assistant', sub: 'research · scheduling' },
+  ];
+  const agY = y + 24;
+  for (const a of agents) {
+    dash(svg, CX, y-2, a.x, agY-18, C.agent.stroke);
+    drawRect(g, a.x, agY-18, 150, 52, 'agent', a.label, a.sub, 8);
+  }
+  const agBot = agY + 34;
+  y = agBot;
+
+  for (const a of agents) dash(svg, a.x, y, CX, y+26, C.file.stroke);
+  down(svg, g, CX, y+2, y+28, C.file.stroke, 'arr-f2');
+  y += 30;
+
+  sectionLabel(svg, 20, y+18, 'shared source of truth');
+  const trackFy = drawFile(g, CX, y, 'Tracker (Notion / Sheets)', 'bookings · press pitches · calendar · docs', C.file);
+  y = trackFy + 26;
+  down(svg, g, CX, trackFy, y, C.output.stroke, 'arr-o2');
+  y += 4;
+
+  sectionLabel(svg, 20, y+18, 'output');
+  const outH = 82, outW = 300, col = C.output;
+  add(g, el('rect', { x: CX-outW/2, y, width: outW, height: outH, rx: 12, fill: col.fill, stroke: col.stroke, 'stroke-width': 1.4 }));
+  const oT = el('text', { x: CX, y: y+24, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: col.text, 'font-size': 13, 'font-family': 'DM Sans', 'font-weight': 500 });
+  oT.textContent = 'Sent email · new lyric · logged pitch';
+  add(g, oT);
+  const oS = el('text', { x: CX, y: y+46, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#6abf98', 'font-size': 11, 'font-family': 'Lora', 'font-style': 'italic' });
+  oS.textContent = 'tracker updated before session closes';
+  add(g, oS);
+  const oS2 = el('text', { x: CX, y: y+63, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#555', 'font-size': 9.5, 'font-family': 'DM Mono' });
+  oS2.textContent = 'every agent logs its own session close';
+  add(g, oS2);
+  y += outH;
+
+  svg.setAttribute('height', y + 30);
+  svg.setAttribute('viewBox', `0 0 720 ${y + 30}`);
+})();
+</script>
+</body>
+</html>
